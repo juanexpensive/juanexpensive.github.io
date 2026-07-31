@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page not found — Juan Caro Vaquero">
+  <title>Page not found — Juan Caro Vaquero</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="samuel.css">
+</head>
+<body>
+  <main class="error-page">
+    <div class="error-shell">
+      <section class="error-copy" aria-labelledby="error-title">
+        <h1 id="error-title">
+          <a id="error-link" href="index.html">What were you looking for?</a>
+        </h1>
+      </section>
+      <figure class="error-figure">
+        <img
+          id="error-image"
+          src="assets/punpun-404.png"
+          alt="Minimal black and white drawing of a cat peeking from behind a line"
+        >
+      </figure>
+    </div>
+  </main>
+
+  <script>
+    const savedLanguage = localStorage.getItem("samuel-language");
+    const language = savedLanguage === "es" || savedLanguage === "en"
+      ? savedLanguage
+      : navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
+    const copy = language === "es"
+      ? {
+          title: "Página no encontrada — Juan Caro Vaquero",
+          heading: "¿Qué estabas buscando?",
+          alt: "Dibujo minimalista en blanco y negro de un gato asomándose detrás de una línea"
+        }
+      : {
+          title: "Page not found — Juan Caro Vaquero",
+          heading: "What were you looking for?",
+          alt: "Minimal black and white drawing of a cat peeking from behind a line"
+        };
+
+    document.documentElement.lang = language;
+    document.title = copy.title;
+    document.getElementById("error-link").textContent = copy.heading;
+    document.getElementById("error-image").alt = copy.alt;
+  </script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Propuestas visuales y de contenido para el portfolio de Juan Caro Vaquero.">
+  <title>Propuestas — Portfolio de Juan</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #000;
+      --paper: #fff;
+      --quiet: #656565;
+      --line: #000;
+      --container: min(1080px, calc(100vw - 2rem));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Courier Prime", monospace;
+      line-height: 1.65;
+      cursor: url("assets/cursor-pointer.png") 4 3, auto;
+    }
+
+    a,
+    button,
+    label {
+      color: inherit;
+      cursor: url("assets/cursor-hand.png") 10 3, pointer;
+    }
+
+    a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    button {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--paper);
+      font: inherit;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .header-inner {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Caveat", cursive;
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .header-actions a {
+      font-size: 0.9rem;
+    }
+
+    main {
+      padding-bottom: 5rem;
+    }
+
+    .intro {
+      padding: clamp(4rem, 10vw, 7rem) 0 clamp(3rem, 8vw, 5rem);
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-family: "Caveat", cursive;
+      line-height: 0.98;
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 12ch;
+      font-size: clamp(3.8rem, 10vw, 7rem);
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: clamp(2.7rem, 6vw, 4.5rem);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .intro p {
+      max-width: 64ch;
+      margin: 1.4rem 0 0;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      text-wrap: pretty;
+    }
+
+    .hint {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--line);
+      transform: rotate(-1deg);
+    }
+
+    .proposal-section {
+      padding: clamp(3.5rem, 8vw, 6rem) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-intro {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.7fr) minmax(280px, 1fr);
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-intro p {
+      max-width: 58ch;
+      margin: 0;
+      color: var(--quiet);
+    }
+
+    .selection-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .selection-sample {
+      min-height: 230px;
+      padding: 1.4rem;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sample-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .swatch {
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 1px solid var(--line);
+      background: var(--sample-color);
+    }
+
+    .selection-sample p {
+      max-width: 34ch;
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .selection-sample small {
+      display: block;
+      margin-top: 1rem;
+      color: var(--quiet);
+    }
+
+    .sample-ink {
+      --sample-color: #000;
+    }
+
+    .sample-lime {
+      --sample-color: #d7ff3f;
+    }
+
+    .sample-cyan {
+      --sample-color: #55d9ff;
+    }
+
+    .sample-coral {
+      --sample-color: #ff786d;
+    }
+
+    .sample-lilac {
+      --sample-color: #c9b8ff;
+    }
+
+    .sample-ink::selection,
+    .sample-ink *::selection {
+      color: #fff;
+      background: #000;
+    }
+
+    .sample-lime::selection,
+    .sample-lime *::selection {
+      color: #000;
+      background: #d7ff3f;
+    }
+
+    .sample-cyan::selection,
+    .sample-cyan *::selection {
+      color: #000;
+      background: #55d9ff;
+    }
+
+    .sample-coral::selection,
+    .sample-coral *::selection {
+      color: #000;
+      background: #ff786d;
+    }
+
+    .sample-lilac::selection,
+    .sample-lilac *::selection {
+      color: #000;
+      background: #c9b8ff;
+    }
+
+    .recommendation {
+      display: flex;
+      gap: 0.7rem;
+      align-items: baseline;
+      margin-top: 1.5rem;
+    }
+
+    .recommendation strong {
+      flex: 0 0 auto;
+      font-family: "Caveat", cursive;
+      font-size: 1.7rem;
+    }
+
+    .ideas {
+      border-top: 1px solid var(--line);
+    }
+
+    .idea {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      gap: 1.25rem;
+      align-items: start;
+      padding: 1.7rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .idea-number {
+      font-family: "Caveat", cursive;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .idea-copy p {
+      max-width: 68ch;
+      margin: 0.5rem 0 0;
+      color: var(--quiet);
+      text-wrap: pretty;
+    }
+
+    .idea-meta {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tag {
+      padding: 0.2rem 0.45rem;
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .idea-featured {
+      margin: 0 -1rem;
+      padding-inline: 1rem;
+      background: #d7ff3f;
+    }
+
+    .eurogruas-preview {
+      grid-column: 2 / -1;
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--line);
+    }
+
+    .eurogruas-preview p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .eurogruas-preview strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .closing-note {
+      max-width: 64ch;
+      margin: 3rem 0 0;
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.75rem 0;
+      }
+
+      .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+      }
+
+      .section-intro,
+      .idea,
+      .eurogruas-preview {
+        grid-template-columns: 1fr;
+      }
+
+      .idea {
+        gap: 0.75rem;
+      }
+
+      .idea-meta {
+        justify-content: flex-start;
+      }
+
+      .eurogruas-preview {
+        grid-column: 1;
+      }
+
+      .recommendation {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .hint {
+        display: none;
+      }
+
+      .proposal-section {
+        break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Juan / laboratorio</a>
+      <div class="header-actions">
+        <a href="#seleccion">5 selecciones</a>
+        <a href="#ideas">10 ideas</a>
+        <button type="button" onclick="window.print()">Guardar en PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="container">
+        <h1>Decisiones para la siguiente versión</h1>
+        <p>
+          Una página aparte para probar cambios sin tocar todavía el portfolio.
+          Las muestras de abajo son funcionales: selecciona sus frases para ver cada color.
+        </p>
+        <span class="hint">arrastra el cursor sobre los textos ↓</span>
+      </div>
+    </section>
+
+    <section class="proposal-section" id="seleccion">
+      <div class="container">
+        <div class="section-intro">
+          <h2>5 colores de selección</h2>
+          <p>
+            Todos sustituyen el azul predeterminado del navegador. Mantienen el gesto
+            monocromo de la web o añaden un único golpe de color sin cambiar su identidad.
+          </p>
+        </div>
+
+        <div class="selection-list">
+          <article class="selection-sample sample-ink">
+            <div class="sample-head">
+              <h3>01 · Tinta negra</h3>
+              <span class="swatch" aria-label="Color negro"></span>
+            </div>
+            <p>Selecciona esta frase. La página responde como si hubieras pasado un rotulador negro.</p>
+            <small>Negro + texto blanco · la más coherente</small>
+          </article>
+
+          <article class="selection-sample sample-lime">
+            <div class="sample-head">
+              <h3>02 · Subrayador lima</h3>
+              <span class="swatch" aria-label="Color lima"></span>
+            </div>
+            <p>Selecciona esta frase. Un acento ácido hace que el gesto se sienta más juguetón.</p>
+            <small>Lima + texto negro · la más visible</small>
+          </article>
+
+          <article class="selection-sample sample-cyan">
+            <div class="sample-head">
+              <h3>03 · Azul fotocopia</h3>
+              <span class="swatch" aria-label="Color azul cian"></span>
+            </div>
+            <p>Selecciona esta frase. Parece una anotación digital encima de una hoja impresa.</p>
+            <small>Cian + texto negro · técnica y limpia</small>
+          </article>
+
+          <article class="selection-sample sample-coral">
+            <div class="sample-head">
+              <h3>04 · Corrección coral</h3>
+              <span class="swatch" aria-label="Color coral"></span>
+            </div>
+            <p>Selecciona esta frase. Tiene energía de marca editorial sin parecer un error del sistema.</p>
+            <small>Coral + texto negro · cálida y expresiva</small>
+          </article>
+
+          <article class="selection-sample sample-lilac">
+            <div class="sample-head">
+              <h3>05 · Nota lavanda</h3>
+              <span class="swatch" aria-label="Color lavanda"></span>
+            </div>
+            <p>Selecciona esta frase. Introduce color de manera suave y conserva una lectura cómoda.</p>
+            <small>Lavanda + texto negro · la más tranquila</small>
+          </article>
+        </div>
+
+        <p class="recommendation">
+          <strong>Mi elección:</strong>
+          tinta negra para mantener la web totalmente monocroma; lima si quieres que la selección sea una pequeña firma personal.
+        </p>
+      </div>
+    </section>
+
+    <section class="proposal-section" id="ideas">
+      <div class="container">
+        <div class="section-intro">
+          <h2>10 cosas que podrías añadir</h2>
+          <p>
+            Ordenadas por valor para una persona que entra a conocerte como desarrollador.
+            No hace falta construirlas todas: las tres primeras ya formarían una mejora sólida.
+          </p>
+        </div>
+
+        <div class="ideas">
+          <article class="idea idea-featured">
+            <span class="idea-number">01</span>
+            <div class="idea-copy">
+              <h3>Añadir Eurogrúas como experiencia actual</h3>
+              <p>
+                Colocarla la primera en “Mi recorrido”, con una señal discreta de “ahora”.
+                Conviene contar una responsabilidad concreta y el contexto del producto, sin inventar métricas.
+              </p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">prioridad alta</span>
+              <span class="tag">poco trabajo</span>
+            </div>
+            <div class="eurogruas-preview">
+              <p>[mes/año de inicio] — ahora</p>
+              <p>
+                <strong>Eurogrúas · [tu puesto exacto]</strong>
+                [Qué estás construyendo o manteniendo] con [stack principal].
+                [Una responsabilidad o mejora concreta que puedas defender en una entrevista].
+              </p>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">02</span>
+            <div class="idea-copy">
+              <h3>Convertir un proyecto en caso de estudio</h3>
+              <p>En Plotea, enseñar “problema → decisiones → resultado” y una captura real. Cuenta mucho más que otra lista de tecnologías.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">prioridad alta</span>
+              <span class="tag">trabajo medio</span>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">03</span>
+            <div class="idea-copy">
+              <h3>Un botón de CV que sí entregue el CV</h3>
+              <p>En el hero y en el footer, con PDF en español o inglés según el idioma activo. Es la salida natural para recruiters.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">prioridad alta</span>
+              <span class="tag">poco trabajo</span>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">04</span>
+            <div class="idea-copy">
+              <h3>Explicar qué aporta Derecho a tu forma de programar</h3>
+              <p>Dos o tres líneas concretas sobre análisis, precisión o traducción de requisitos. Haría que “Fullstack Dev &amp; Law” deje de ser solo un titular.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">diferenciación</span>
+              <span class="tag">poco trabajo</span>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">05</span>
+            <div class="idea-copy">
+              <h3>Añadir un pequeño bloque “Ahora”</h3>
+              <p>Qué estás aprendiendo, construyendo o leyendo este mes. Encaja con las notas manuscritas y mantiene la web viva sin crear un blog.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">personalidad</span>
+              <span class="tag">mantenimiento bajo</span>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">06</span>
+            <div class="idea-copy">
+              <h3>Mostrar el estado real de cada proyecto</h3>
+              <p>Etiquetas sencillas como “activo”, “en pausa” o “terminado”, más un enlace a demo cuando exista. Evita que el visitante tenga que adivinar.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">claridad</span>
+              <span class="tag">poco trabajo</span>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">07</span>
+            <div class="idea-copy">
+              <h3>Enseñar una decisión técnica difícil</h3>
+              <p>Una nota breve sobre una decisión de arquitectura, un fallo que resolviste o un compromiso que aceptaste. Da material real para entrevistas.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">credibilidad</span>
+              <span class="tag">trabajo medio</span>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">08</span>
+            <div class="idea-copy">
+              <h3>Añadir una recomendación breve</h3>
+              <p>Una cita verificable de alguien de Tecnosis, Eurogrúas o una colaboración. Solo una: con nombre, cargo y permiso.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">prueba social</span>
+              <span class="tag">depende de terceros</span>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">09</span>
+            <div class="idea-copy">
+              <h3>Mejorar el contacto con una intención clara</h3>
+              <p>En vez de solo enlaces, una frase que diga para qué conversaciones estás disponible y un botón “Escríbeme”.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">conversión</span>
+              <span class="tag">poco trabajo</span>
+            </div>
+          </article>
+
+          <article class="idea">
+            <span class="idea-number">10</span>
+            <div class="idea-copy">
+              <h3>Crear una página 404 con tu mismo humor</h3>
+              <p>Una ilustración ya existente, una frase corta y un enlace de vuelta. Pequeña, memorable y útil para GitHub Pages.</p>
+            </div>
+            <div class="idea-meta">
+              <span class="tag">detalle final</span>
+              <span class="tag">poco trabajo</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="closing-note">
+          Orden recomendado: Eurogrúas, caso de estudio y CV. Después elegiría solo una
+          propuesta de personalidad —“Ahora” o la 404— para no sobrecargar la página.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -16,6 +16,16 @@
   box-sizing: border-box;
 }
 
+::selection {
+  color: #ffffff;
+  background: #000000;
+}
+
+::-moz-selection {
+  color: #ffffff;
+  background: #000000;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -454,6 +464,14 @@ h2 {
   font-size: 0.92rem;
 }
 
+.current-marker {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--line);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .timeline-copy h3 {
   margin: 0 0 0.4rem;
   font-size: 1.1rem;
@@ -465,6 +483,53 @@ h2 {
 
 .site-footer {
   padding: 1rem 0 2.5rem;
+}
+
+.error-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: #000000;
+  background: #ffffff;
+}
+
+.error-shell {
+  width: min(100%, 1100px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(300px, 1.2fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+
+.error-figure {
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+
+.error-figure img {
+  display: block;
+  width: min(100%, 620px);
+  height: auto;
+}
+
+.error-copy h1 {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.error-copy a {
+  text-decoration: none;
+}
+
+.error-copy a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
 }
 
 .footer-layout {
@@ -691,6 +756,14 @@ h2 {
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .error-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .error-figure {
+    width: min(100%, 480px);
   }
 
   .header-controls {
